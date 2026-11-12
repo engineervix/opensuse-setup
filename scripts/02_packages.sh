@@ -568,17 +568,13 @@ sed 's|Exec=/opt/Bruno/bruno %U|Exec=/opt/Bruno/bruno --ozone-platform=wayland %
 # Communication tools
 install_slack() {
   log "Starting Slack installation..."
-  local download_url
-  download_url=$(curl -sL "https://slack.com/downloads/instructions/linux?ddl=1&build=rpm" | grep -o 'https://downloads.slack-edge.com[^"]*\.rpm' | head -1)
-  if [ -z "$download_url" ]; then
-    error "Could not find Slack download URL"
-    return 1
-  fi
-  info "Downloading Slack RPM package..."
-  if curl -L -o "/tmp/slack.rpm" "$download_url"; then
-    sudo zypper in --allow-unsigned-rpm -y /tmp/slack.rpm
-    rm -f /tmp/slack.rpm
-    log "Slack installed successfully"
-  fi
+  # Slack's own packagecloud repo: zypper then updates it like any package.
+  # The repo path says fedora/21 but is the generic RHEL-compatible build.
+  # Packages are not GPG-checked upstream (-G), same as Slack's own repo file.
+  sudo zypper rr slack 2>/dev/null || true
+  sudo zypper ar -fG https://packagecloud.io/slacktechnologies/slack/fedora/21/x86_64 slack
+  sudo zypper --gpg-auto-import-keys ref slack
+  sudo zypper in -y slack
+  log "Slack installed successfully"
 }
 install_slack
