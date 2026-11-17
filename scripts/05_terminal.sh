@@ -48,6 +48,13 @@ mkdir -p "$HOME/.zsh"
 
 # NOTE: .zshrc itself is owned by the dotfiles repo, symlinked in by 06_dotfiles.sh.
 
+# openSUSE's /etc/zshrc runs compinit before ~/.zshrc, using only the default
+# fpath, so completions from dirs that .zshrc adds (zsh-completions, forgit) are
+# missing from the dump. Skip it: .zshrc runs compinit itself once fpath is
+# complete. Must be in ~/.zshenv, which is read before /etc/zshrc.
+touch "$HOME/.zshenv"
+grep -q '^skip_global_compinit=1' "$HOME/.zshenv" || printf '\nskip_global_compinit=1\n' >> "$HOME/.zshenv"
+
 # Change default shell
 log "Changing default shell to zsh..."
 sudo chsh -s "$(which zsh)" "$USER"
