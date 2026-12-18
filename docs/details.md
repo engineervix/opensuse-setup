@@ -33,7 +33,7 @@ The setup translates Fedora's `dnf groups` into openSUSE `patterns` and installs
   - Pin a project's Node with `vp env pin <version>` (see the [`vp env` guide](https://viteplus.dev/guide/env)).
 - **Python:** Managed by **pyenv**. Includes **Poetry** (with Zsh completions) and `virtualenvwrapper`.
 - **Go:** Installed via Zypper. Includes `gopls` and `golangci-lint`.
-- **Rust:** Managed via **rustup**.
+- **Rust:** Managed via **rustup**. Includes `tree-sitter-cli` (for Neovim) and [worktrunk](https://github.com/max-sixty/worktrunk) (`wt`, a git worktree manager), both built with `cargo install`.
 - **Containers:** **Docker** and **Docker Compose** (enabled as a systemd service).
 - **Cloud:** **AWS CLI v2** and **Heroku CLI**.
 

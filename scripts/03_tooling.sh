@@ -144,6 +144,18 @@ if ! command -v tree-sitter &>/dev/null; then
   cargo install tree-sitter-cli
 fi
 
+# Worktrunk (git worktree manager; the kitty F7>w worktree picker in the dotfiles
+# repo is built on it). Its binary is `wt`, which other tools also ship (e.g.
+# wagtail-cli), so check for the cargo-installed file rather than `command -v wt`.
+# It needs a recent rustc (1.99 at the time of writing) and rustup's "stable" can
+# lag on an existing install, so update it first. The shell integration line is
+# already in the dotfiles' .zshrc, so `wt config shell install` is not run here.
+if [ ! -x "$HOME/.cargo/bin/wt" ]; then
+  log "Installing worktrunk..."
+  rustup update stable
+  cargo install worktrunk
+fi
+
 # AWS CLI
 log "Installing AWS CLI..."
 if ! command -v aws &>/dev/null; then
